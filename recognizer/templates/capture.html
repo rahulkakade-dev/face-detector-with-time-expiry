@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Capture Person</title>
+</head>
+<body>
+
+<h2>Capture From Camera</h2>
+
+<video id="video" width="400" autoplay></video>
+<canvas id="canvas" width="400" height="300" style="display:none;"></canvas>
+
+<br><br>
+<button onclick="capture()">Capture</button>
+
+<form method="post" action="{% url 'save_capture' %}">
+    {% csrf_token %}
+    <input type="hidden" name="image" id="image_data">
+
+    <br>
+    Name: <input type="text" name="name" required><br>
+    Mobile: <input type="text" name="mobile" required><br>
+    Allowed Time (minutes): <input type="number" name="allowed_minutes" required><br><br>
+
+    <button type="submit">Save</button>
+</form>
+
+<script>
+const video = document.getElementById('video');
+navigator.mediaDevices.getUserMedia({ video: true })
+    .then(stream => { video.srcObject = stream; });
+
+function capture() {
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+    const dataURL = canvas.toDataURL('image/jpeg');
+    document.getElementById('image_data').value = dataURL;
+
+    alert("Photo captured!");
+}
+</script>
+
+</body>
+</html>

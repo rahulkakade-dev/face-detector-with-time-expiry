@@ -1,0 +1,31 @@
+<h2>Person Tracking</h2>
+
+<table border="1">
+<tr>
+    <th>Photo</th>
+    <th>Name</th>
+    <th>Mobile</th>
+    <th>Allowed</th>
+    <th>Created</th>
+    <th>Status</th>
+</tr>
+
+{% for item in data %}
+<tr>
+    <td><img src="{{ item.person.photo.url }}" width="80"></td>
+    <td>{{ item.person.name }}</td>
+    <td>{{ item.person.mobile }}</td>
+    <td>{{ item.person.allowed_minutes }} min</td>
+    <td>{{ item.person.created_at }}</td>
+    <td>
+        {% if item.expired %}
+            ❌ Expired
+        {% else %}
+            ⏳ {{ item.remaining_seconds }} sec left
+        {% endif %}
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+<a href="/add/">Add New</a>
